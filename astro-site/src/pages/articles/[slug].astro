@@ -5,6 +5,7 @@ import ArticleMeta from '../../components/ArticleMeta.astro';
 import ArticleTakeaways from '../../components/ArticleTakeaways.astro';
 import ArticleToc from '../../components/ArticleToc.astro';
 import ArticleSources from '../../components/ArticleSources.astro';
+import ArticlePdf from '../../components/ArticlePdf.astro';
 import RelatedResources from '../../components/RelatedResources.astro';
 import ContinueLearning from '../../components/ContinueLearning.astro';
 import { loadQuery } from '../../lib/sanity';
@@ -35,7 +36,7 @@ if (!article) {
   return Astro.redirect('/articles');
 }
 
-const readingTime = estimateReadingTime(article.body ?? []);
+const readingTime = article.readingTime ?? estimateReadingTime(article.body ?? []);
 const headings = extractTocHeadings(article.body ?? []);
 
 const rawResources =
@@ -89,12 +90,13 @@ const continueResource =
       </div>
     </section>
 
-    <div class="article-layout">
+    <div class:list={["article-layout", { "article-layout--no-toc": !headings.length }]}>
       <ArticleToc headings={headings} />
 
       <div class="article-layout__content">
         <ArticleTakeaways takeaways={article.keyTakeaways ?? []} />
         <ArticleBody body={article.body ?? []} />
+        <ArticlePdf url={article.pdfUrl} title={article.title} />
         <ArticleSources sources={article.sources ?? []} />
         <RelatedResources resources={article.relatedResources ?? []} />
         <ContinueLearning resource={continueResource} />

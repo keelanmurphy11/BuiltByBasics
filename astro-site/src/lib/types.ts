@@ -46,6 +46,7 @@ export interface LibraryResourceRaw {
   sessions?: number;
   split?: string;
   body?: unknown[];
+  readingTime?: number;
   coverImageUrl?: string;
 }
 
@@ -99,6 +100,8 @@ export interface ResourceTypeCount {
 export interface ArticleDetail extends ArticleSummary {
   body?: unknown[];
   coverImage?: unknown;
+  pdfUrl?: string;
+  readingTime?: number;
   keyTakeaways?: string[];
   sources?: ResearchSource[];
   relatedResources?: RelatedResourceRef[];

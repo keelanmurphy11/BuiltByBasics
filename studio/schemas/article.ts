@@ -79,6 +79,22 @@ export default defineType({
       ],
     }),
     defineField({
+      name: 'pdf',
+      title: 'PDF',
+      type: 'file',
+      group: 'content',
+      options: { accept: 'application/pdf' },
+      description: 'Optional. Shown below the body with a viewer and a download button.',
+    }),
+    defineField({
+      name: 'readingTime',
+      title: 'Reading time (minutes)',
+      type: 'number',
+      group: 'content',
+      description: 'Optional. Leave empty to estimate from the body; set it when most of the reading is in the PDF.',
+      validation: (rule) => rule.min(1).integer(),
+    }),
+    defineField({
       name: 'topics',
       title: 'Topics',
       type: 'array',

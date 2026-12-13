@@ -1,0 +1,25 @@
+---
+interface Props {
+  url?: string;
+  title: string;
+}
+
+const { url, title } = Astro.props;
+
+if (!url) return null;
+
+// Sanity serves the file as a download when ?dl= is added.
+const downloadUrl = `${url}?dl=`;
+---
+
+<section class="article-pdf" aria-label="Full paper (PDF)">
+  <div class="article-pdf__header">
+    <h2 class="article-pdf__title">Read the full paper</h2>
+    <div class="article-pdf__actions">
+      <a href={url} target="_blank" rel="noopener" class="article-pdf__button">Open PDF</a>
+      <a href={downloadUrl} class="article-pdf__button article-pdf__button--secondary">Download</a>
+    </div>
+  </div>
+  <!-- Phones can't show PDFs inline reliably, so the viewer is desktop/tablet only. -->
+  <iframe class="article-pdf__viewer" src={`${url}#navpanes=0&view=FitH`} title={`${title} (PDF)`} loading="lazy"></iframe>
+</section>

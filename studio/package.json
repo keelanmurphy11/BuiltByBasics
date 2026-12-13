@@ -11,7 +11,8 @@
     "deploy": "sanity deploy",
     "seed": "tsx scripts/seed-from-programs-data.ts",
     "seed:articles": "tsx scripts/seed-articles-from-markdown.ts",
-    "seed:all": "npm run seed && npm run seed:articles"
+    "seed:all": "npm run seed && npm run seed:articles",
+    "draft:ai-coaching": "tsx scripts/draft-ai-vs-human-coaching.ts"
   },
   "keywords": [
     "sanity"

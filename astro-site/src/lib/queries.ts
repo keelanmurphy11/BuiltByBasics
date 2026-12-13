@@ -142,6 +142,7 @@ export const libraryResourcesQuery = `
     sessions,
     split,
     body,
+    readingTime,
     "coverImageUrl": coverImage.asset->url
   }
 `;
@@ -164,6 +165,8 @@ export const articleBySlugQuery = `
       }
     },
     coverImage,
+    "pdfUrl": pdf.asset->url,
+    readingTime,
     topics,
     difficulty,
     evidenceLevel,
