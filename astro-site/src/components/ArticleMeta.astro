@@ -7,7 +7,7 @@ import {
 } from '../lib/library-utils';
 
 interface Props {
-  readingTime: number;
+  readingTime?: number;
   difficulty?: string;
   publishedAt?: string;
   updatedAt?: string;
@@ -19,7 +19,7 @@ const evidenceLabel = getEvidenceLabel(evidenceLevel);
 ---
 
 <div class="article-meta">
-  <span class="article-meta__pill">{formatReadingTime(readingTime)}</span>
+  {readingTime && <span class="article-meta__pill">{formatReadingTime(readingTime)}</span>}
   {difficulty && <span class="article-meta__pill">{formatDifficulty(difficulty)}</span>}
   {publishedAt && <span class="article-meta__pill">Published {formatDate(publishedAt)}</span>}
   {updatedAt && <span class="article-meta__pill">Updated {formatDate(updatedAt)}</span>}

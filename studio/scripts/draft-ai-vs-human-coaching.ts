@@ -24,11 +24,7 @@ config({ path: join(__dirname, '..', '.env') });
 const DRY_RUN = process.argv.includes('--dry-run');
 const SLUG = 'ai-vs-human-coaching';
 
-const SUMMARY =
-  'Can an AI coach replace a human one? My review of 10 recent studies comparing AI, human and hybrid coaching, and what each does best.';
-
-// The paper is about a 15-minute read; the intro alone would show "1 min read".
-const READING_TIME_MINUTES = 15;
+const SUMMARY = 'Implications for a Hybrid Coaching Model';
 
 let keyCounter = 0;
 const nextKey = (prefix: string) => `${prefix}${++keyCounter}`;
@@ -102,10 +98,8 @@ const doc: { _id: string; _type: string; body: object[]; [field: string]: unknow
   publishedAt: new Date().toISOString(),
   body: markdownToBody(markdown),
   evidenceLevel: 'review',
-  difficulty: 'beginner',
   featured: false,
   popularityScore: 0,
-  readingTime: READING_TIME_MINUTES,
 };
 
 if (DRY_RUN) {

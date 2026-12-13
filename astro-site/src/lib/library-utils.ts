@@ -95,7 +95,7 @@ export function normalizeResource(raw: LibraryResourceRaw): LibraryResource {
   const href = isArticle ? `/articles/${raw.slug}` : `/programs/${raw.slug}`;
   const actionLabel = isArticle ? 'Read Article' : 'View Program';
   const readingTime = isArticle
-    ? raw.readingTime ?? (raw.body ? estimateReadingTime(raw.body) : undefined)
+    ? raw.readingTime ?? (raw.body && !raw.hasPdf ? estimateReadingTime(raw.body) : undefined)
     : undefined;
   const duration =
     !isArticle && raw.frequency

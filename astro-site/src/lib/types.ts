@@ -47,6 +47,7 @@ export interface LibraryResourceRaw {
   split?: string;
   body?: unknown[];
   readingTime?: number;
+  hasPdf?: boolean;
   coverImageUrl?: string;
 }
 

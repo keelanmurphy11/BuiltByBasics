@@ -143,6 +143,7 @@ export const libraryResourcesQuery = `
     split,
     body,
     readingTime,
+    "hasPdf": defined(pdf),
     "coverImageUrl": coverImage.asset->url
   }
 `;

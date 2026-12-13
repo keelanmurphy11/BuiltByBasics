@@ -36,7 +36,9 @@ if (!article) {
   return Astro.redirect('/articles');
 }
 
-const readingTime = article.readingTime ?? estimateReadingTime(article.body ?? []);
+// PDF articles: the intro word count says nothing about the read, so show no reading time unless one is set.
+const readingTime =
+  article.readingTime ?? (article.pdfUrl ? undefined : estimateReadingTime(article.body ?? []));
 const headings = extractTocHeadings(article.body ?? []);
 
 const rawResources =
